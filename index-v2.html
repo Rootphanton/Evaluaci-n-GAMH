@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evaluación de Desempeño 2026 | G.A.M. Huanuni</title>
+  <style>
+    :root {
+      /* Paleta institucional G.A.M. Huanuni (sin fondos blancos) */
+      --bg-body: #051324;
+      --bg-panel: #091f38;
+      --bg-surface: #0d2a4a;
+      --bg-input: #06182c;
+      --bg-row-alt: #081c33;
+
+      --navy-top: #041426;
+      --navy-mid: #0b325c;
+
+      --gold-main: #e5aa00;
+      --gold-light: #f6c945;
+      --gold-amber: #c98200;
+
+      --text-main: #edf2f7;
+      --text-sec: #b8c9dc;
+      --text-muted: #849eb8;
+
+      --line-blue: #1e4268;
+      --line-gold: #8f6b0c;
+
+      --st-ok-bg: #0f3829;
+      --st-ok-bd: #2a8a63;
+      --st-ok-tx: #8ce4be;
+
+      --st-info-bg: #0f2f4d;
+      --st-info-bd: #3980c2;
+      --st-info-tx: #9bcbf5;
+
+      --st-warn-bg: #3b2d0a;
+      --st-warn-bd: #c99610;
+      --st-warn-tx: #f7d674;
+
+      --st-err-bg: #3d161b;
+      --st-err-bd: #b5454f;
+      --st-err-tx: #f3a4ab;
+
+      --radius-box: 14px;
+      --radius-input: 10px;
+      --radius-btn: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, "Segoe UI", Helvetica, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 96px;
+      border-left: 8px solid var(--gold-main);
+    }
+
+    /* Encabezado sobrio institucional */
+    .topbar {
+      background: linear-gradient(100deg, var(--navy-top) 0%, var(--navy-mid) 100%);
+      border-bottom: 3px solid var(--gold-main);
+      padding: 20px 22px;
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .inst-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .inst-title {
+      font-size: clamp(1.2rem, 2.3vw, 1.65rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-top: 2px;
+      color: var(--text-main);
+    }
+
+    .inst-sub {
+      font-size: 0.88rem;
+      color: var(--text-sec);
+      margin-top: 3px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--bg-input);
+      padding: 5px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--line-blue);
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-sec);
+      padding: 9px 18px;
+      border-radius: var(--radius-btn);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-tab:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-tab.active {
+      background: var(--gold-main);
+      color: #051324;
+    }
+
+    /* Contenedor principal */
+    .wrap {
+      max-width: 1080px;
+      margin: 24px auto 0;
+      padding: 0 18px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--line-blue);
+      border-radius: var(--radius-box);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .panel-gold {
+      border-color: var(--line-gold);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line-blue);
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .panel-meta {
+      font-size: 0.8rem;
+      color: var(--text-sec);
+      padding: 4px 12px;
+      border-radius: var(--radius-btn);
+      background: var(--bg-input);
+      border: 1px solid var(--line-blue);
+      font-weight: 700;
+    }
+
+    .note-text {
+      font-size: 0.86rem;
+      color: var(--text-sec);
+      margin-bottom: 14px;
+    }
+
+    .small-muted {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Cuadrículas y formularios */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .ci-search-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: end;
+      max-width: 560px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .q-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    label.lbl {
+      display: block;
+      font-size: 0.91rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .q-tag {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      white-space: nowrap;
+      padding: 2px 10px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--line-gold);
+      background: var(--bg-input);
+    }
+
+    .q-tag-muted {
+      color: var(--text-sec);
+      border-color: var(--line-blue);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--line-blue);
+      border-radius: var(--radius-input);
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--gold-main);
+    }
+
+    input[readonly] {
+      background-color: #081c31;
+      color: var(--text-sec);
+      border-color: #163352;
+    }
+
+    textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    select option {
+      background-color: var(--bg-panel);
+      color: var(--text-main);
+    }
+
+    /* Botones redondeados */
+    .btn {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: var(--radius-btn);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background-color: var(--gold-main);
+      color: #051324;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--gold-light);
+    }
+
+    .btn-sec {
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      border-color: var(--line-gold);
+    }
+
+    .btn-sec:hover {
+      border-color: var(--gold-light);
+    }
+
+    .btn-ghost {
+      background-color: var(--bg-input);
+      color: var(--text-sec);
+      border-color: var(--line-blue);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold-main);
+      color: var(--gold-light);
+    }
+
+    .btn-sm {
+      padding: 6px 14px;
+      font-size: 0.79rem;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Selector de modalidad presupuestaria */
+    .mod-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .mod-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line-blue);
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .mod-btn.active {
+      border-color: var(--gold-main);
+      background-color: var(--bg-surface);
+    }
+
+    .mod-btn-title {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .mod-btn.active .mod-btn-title {
+      color: var(--gold-light);
+    }
+
+    .mod-btn-desc {
+      font-size: 0.81rem;
+      color: var(--text-sec);
+    }
+
+    /* Opciones tipo radio */
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .opt-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .opt-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .opt-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 14px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--line-blue);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.87rem;
+      color: var(--text-main);
+    }
+
+    .opt-item:hover {
+      border-color: var(--gold-amber);
+    }
+
+    .opt-item input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .opt-item.selected {
+      border-color: var(--gold-main);
+      background-color: var(--bg-surface);
+    }
+
+    .opt-pts {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .opt-scale {
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      padding: 10px 6px;
+      gap: 2px;
+    }
+
+    .opt-scale strong {
+      font-size: 1.05rem;
+      color: var(--gold-light);
+    }
+
+    .opt-scale span {
+      font-size: 0.74rem;
+      color: var(--text-sec);
+    }
+
+    .sub-box {
+      margin-top: 10px;
+      padding: 14px;
+      border-radius: 12px;
+      background-color: #07192d;
+      border: 1px dashed var(--line-gold);
+    }
+
+    /* Ficha de trabajador verificado */
+    .worker-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--line-gold);
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+    }
+
+    .worker-summary div span {
+      display: block;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .worker-summary div strong {
+      color: var(--text-main);
+    }
+
+    /* Mensajes */
+    .msg {
+      padding: 12px 15px;
+      border-radius: 12px;
+      margin-top: 12px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .msg-ok { background: var(--st-ok-bg); border-color: var(--st-ok-bd); color: var(--st-ok-tx); }
+    .msg-info { background: var(--st-info-bg); border-color: var(--st-info-bd); color: var(--st-info-tx); }
+    .msg-warn { background: var(--st-warn-bg); border-color: var(--st-warn-bd); color: var(--st-warn-tx); }
+    .msg-err { background: var(--st-err-bg); border-color: var(--st-err-bd); color: var(--st-err-tx); }
+
+    /* Etiquetas de estado */
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: var(--radius-btn);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .pill-ok { background: var(--st-ok-bg); border-color: var(--st-ok-bd); color: var(--st-ok-tx); }
+    .pill-info { background: var(--st-info-bg); border-color: var(--st-info-bd); color: var(--st-info-tx); }
+    .pill-warn { background: var(--st-warn-bg); border-color: var(--st-warn-bd); color: var(--st-warn-tx); }
+    .pill-err { background: var(--st-err-bg); border-color: var(--st-err-bd); color: var(--st-err-tx); }
+
+    .decl-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--line-blue);
+      font-size: 0.86rem;
+      color: var(--text-sec);
+      cursor: pointer;
+    }
+
+    .decl-check input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--gold-main);
+      flex-shrink: 0;
+    }
+
+    /* Barra inferior fija Fase 1 */
+    .bottom-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1040px, calc(100% - 28px));
+      background-color: var(--navy-top);
+      border: 1.5px solid var(--gold-main);
+      border-radius: var(--radius-btn);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 60;
+    }
+
+    .bottom-bar-left {
+      font-size: 0.83rem;
+      color: var(--text-sec);
+    }
+
+    .bottom-bar-left strong {
+      color: var(--gold-light);
+    }
+
+    .bottom-bar-score {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    /* Panel Superusuario */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-box {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--line-blue);
+      border-top: 3px solid var(--gold-main);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .kpi-lbl {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .kpi-num {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-top: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--text-sec);
+      margin-top: 2px;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 0.9fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 16px;
+    }
+
+    .tbl-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line-blue);
+      border-radius: 12px;
+      background-color: var(--bg-input);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    thead th {
+      background-color: var(--bg-surface);
+      color: var(--gold-light);
+      text-align: left;
+      padding: 10px 11px;
+      border-bottom: 2px solid var(--gold-main);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 9px 11px;
+      border-bottom: 1px solid #15314f;
+      vertical-align: middle;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--bg-row-alt);
+    }
+
+    /* Modal de verificación Fase 2 */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(2, 10, 20, 0.86);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      width: min(900px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background-color: var(--bg-panel);
+      border: 2px solid var(--gold-main);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .detail-card {
+      background-color: var(--bg-input);
+      border: 1px solid var(--line-blue);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+
+    .detail-card h4 {
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+      border-bottom: 1px solid #15314f;
+      padding-bottom: 5px;
+    }
+
+    .detail-line {
+      margin-bottom: 5px;
+      color: var(--text-sec);
+    }
+
+    .detail-line strong {
+      color: var(--text-main);
+    }
+
+    .grade-panel {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--gold-main);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .final-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--line-gold);
+    }
+
+    .login-box {
+      max-width: 440px;
+      margin: 24px auto;
+    }
+
+    .footer-bar {
+      max-width: 1080px;
+      margin: 24px auto 0;
+      padding: 14px 18px 0;
+      border-top: 1px solid var(--line-blue);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Comprobante oficial solo para impresión / PDF */
+    #printArea {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: none !important;
+        color: #000 !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+      .topbar, .wrap, .bottom-bar, .footer-bar, .modal-bg {
+        display: none !important;
+      }
+      #printArea {
+        display: block !important;
+        font-family: Arial, sans-serif;
+        color: #000;
+        padding: 8mm;
+      }
+      #printArea h1 { font-size: 13pt; text-align: center; margin-bottom: 2px; }
+      #printArea h2 { font-size: 10.5pt; text-align: center; font-weight: normal; margin-bottom: 10px; }
+      #printArea table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 9pt; }
+      #printArea th, #printArea td { border: 1px solid #000; padding: 5px 6px; color: #000; background: none; text-align: left; }
+      #printArea .sig-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px; text-align: center; font-size: 8.5pt; }
+      #printArea .sig-line { border-top: 1px solid #000; padding-top: 4px; margin-top: 34px; }
+    }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-3, .grid-4, .mod-grid, .opt-grid, .opt-grid-3,
+      .worker-summary, .kpi-row, .filter-row, .ci-search-row {
+        grid-template-columns: 1fr;
+      }
+      .bottom-bar {
+        border-radius: 16px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      body {
+        padding-bottom: 130px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO INSTITUCIONAL -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="inst-kicker">Provincia Pantaleón Dalence - Huanuni, Oruro, Bolivia</div>
+        <h1 class="inst-title">Gobierno Autónomo Municipal de Huanuni</h1>
+        <div class="inst-sub">Sistema de Evaluación Anual de Desempeño y Cumplimiento - Gestión 2026</div>
+      </div>
+      <nav class="nav-tabs" aria-label="Selector de módulo">
+        <button type="button" class="nav-tab active" id="tabWorker" onclick="setMainView('worker')">Evaluación Personal</button>
+        <button type="button" class="nav-tab" id="tabAdmin" onclick="setMainView('admin')">Acceso Superusuario</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 1: EVALUACIÓN DEL TRABAJADOR (INGRESO POR CI - 75 PUNTOS)    -->
+    <!-- =================================================================== -->
+    <section id="viewWorker" class="view active">
+
+      <!-- PASO 1: IDENTIFICACIÓN POR CARNET DE IDENTIDAD -->
+      <div class="panel panel-gold" id="ciLookupPanel">
+        <div class="panel-head">
+          <h2 class="panel-title">Identificación del Servidor Público</h2>
+          <span class="panel-meta">Fase 1: 75 pts | Fase 2 RR. HH./Superior: 25 pts</span>
+        </div>
+        <p class="note-text">
+          Ingrese su número de Cédula de Identidad (solo dígitos, sin extensión) para verificar su registro en el padrón del G.A.M. Huanuni y habilitar su formulario de evaluación.
+        </p>
+        <div class="ci-search-row">
+          <div>
+            <label class="lbl" for="ciInput">Número de Cédula de Identidad (CI)</label>
+            <input type="text" id="ciInput" placeholder="Ej. 5743281" onkeydown="if(event.key==='Enter'){ event.preventDefault(); buscarPorCI(); }" />
+          </div>
+          <button type="button" class="btn btn-primary" id="btnBuscarCI" onclick="buscarPorCI()">Verificar Carnet</button>
+        </div>
+        <div id="ciFeedback"></div>
+      </div>
+
+      <!-- FORMULARIO HABILITADO TRAS VERIFICAR EL CI -->
+      <form id="evalForm" class="hidden" novalidate>
+
+        <!-- DATOS CARGADOS DESDE LA BASE DE DATOS -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Datos Verificados en Padrón Institucional</h2>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="cambiarTrabajador()">Cambiar CI</button>
+          </div>
+
+          <div class="worker-summary" id="workerSummaryBox"></div>
+
+          <div class="field">
+            <label class="lbl" for="jefeInput">Nombre completo de su Inmediato Superior *</label>
+            <input type="text" id="jefeInput" required placeholder="Escriba el nombre y cargo de su inmediato superior" />
+            <div class="small-muted">Dato requerido para el registro de verificación y el indicador de supervisión.</div>
+          </div>
+        </div>
+
+        <!-- SELECTOR DE PRESUPUESTO (ELECCIÓN DEL TRABAJADOR - 75 PTS EQUITATIVOS) -->
+        <div class="panel panel-gold">
+          <div class="panel-head">
+            <h2 class="panel-title">Selección de Modalidad Presupuestaria</h2>
+            <span class="panel-meta">Equidad garantizada: 75 pts en ambas modalidades</span>
+          </div>
+          <p class="note-text">
+            Indique si administró presupuesto asignado durante la Gestión 2026. Si no manejó presupuesto, la Pregunta 6 se ocultará y sus 15 puntos se sumarán automáticamente al cumplimiento del POA (+5 pts) y del POAI (+10 pts). Los 25 puntos restantes hasta completar 100 serán calificados por Recursos Humanos y su inmediato superior.
+          </p>
+          <div class="mod-grid">
+            <button type="button" class="mod-btn active" id="btnModCon" onclick="setModality('CON')">
+              <div class="mod-btn-title">
+                <span>Sí, administré presupuesto</span>
+                <span>Modalidad A (75 pts)</span>
+              </div>
+              <div class="mod-btn-desc">POA: 20 pts | Presupuesto: 15 pts | POAI: 25 pts | Mejora: 5 pts | Capacitación: 10 pts.</div>
+            </button>
+            <button type="button" class="mod-btn" id="btnModSin" onclick="setModality('SIN')">
+              <div class="mod-btn-title">
+                <span>No administré presupuesto</span>
+                <span>Modalidad B (75 pts)</span>
+              </div>
+              <div class="mod-btn-desc">Pregunta 6 oculta. POA: 25 pts (+5) | POAI: 35 pts (+10) | Mejora: 5 pts | Capacitación: 10 pts.</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- SECCIÓN 1: POA Y PRESUPUESTO -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Sección 1: Cumplimiento del Plan Operativo Anual (POA) y Presupuesto</h2>
+            <span class="panel-meta" id="metaSec1">Máximo: 35 pts</span>
+          </div>
+
+          <div class="field">
+            <div class="q-row">
+              <label class="lbl" for="p1">1. Mencione los principales objetivos o operaciones asignadas a su unidad/puesto en el POA Gestión 2026. *</label>
+              <span class="q-tag q-tag-muted">Respaldo</span>
+            </div>
+            <textarea id="p1" required placeholder="Detalle los principales objetivos asignados en el POA 2026..."></textarea>
+          </div>
+
+          <div class="field">
+            <div class="q-row">
+              <label class="lbl">2. Enumere las tres (3) funciones principales de su puesto que tienen impacto directo en el cumplimiento del POA 2026. *</label>
+              <span class="q-tag q-tag-muted">Respaldo</span>
+            </div>
+            <div class="grid-3">
+              <input type="text" id="p2_1" required placeholder="Función 1" />
+              <input type="text" id="p2_2" required placeholder="Función 2" />
+              <input type="text" id="p2_3" required placeholder="Función 3" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="q-row">
+              <label class="lbl">3. De acuerdo con los medios de verificación (informes, actas, entregables), ¿cuál es su porcentaje (%) estimado de cumplimiento global respecto al POA 2026? *</label>
+              <span class="q-tag" id="tagP3">Máx. 20 pts</span>
+            </div>
+            <div class="opt-grid">
+              <label class="opt-item" data-group="p3">
+                <input type="radio" name="p3" value="90-100" required />
+                <span>90% - 100% (Cumplimiento óptimo)</span>
+                <span class="opt-pts" data-p3-i="0">20 pts</span>
+              </label>
+              <label class="opt-item" data-group="p3">
+                <input type="radio" name="p3" value="75-89" />
+                <span>75% - 89% (Cumplimiento satisfactorio)</span>
+                <span class="opt-pts" data-p3-i="1">15 pts</span>
+              </label>
+              <label class="opt-item" data-group="p3">
+                <input type="radio" name="p3" value="50-74" />
+                <span>50% - 74% (Cumplimiento regular)</span>
+                <span class="opt-pts" data-p3-i="2">10 pts</span>
+              </label>
+              <label class="opt-item" data-group="p3">
+                <input type="radio" name="p3" value="<50" />
+                <span>Menor al 50% (Cumplimiento deficiente)</span>
+                <span class="opt-pts" data-p3-i="3">4 pts</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="q-row">
+              <label class="lbl" for="p4_obj">4. Si existieron objetivos o metas del POA 2026 que NO se cumplieron al 100%, identifíquelos y marque la causa principal:</label>
+              <span class="q-tag q-tag-muted" id="tagP4">Opcional si POA es 90-100%</span>
+            </div>
+            <div class="grid-2">
+              <input type="text" id="p4_obj" placeholder="Objetivo(s) no cumplido(s)" />
+              <select id="p4_causa">
+                <option value="">Seleccione causa principal...</option>
+                <option value="No aplica (cumplido al 100%)">No aplica (cumplido al 100%)</option>
+                <option value="Falta de presupuesto">Falta de presupuesto</option>
+                <option value="Trámites administrativos/burocracia">Trámites administrativos / burocracia</option>
+                <option value="Factores externos">Factores externos</option>
+                <option value="Falta de personal/insumos">Falta de personal / insumos</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="q-row">
+              <label class="lbl">5. Indique la cantidad de productos, informes técnicos, trámites o actividades principales concluidas durante la Gestión 2026 y su medio de verificación: *</label>
+              <span class="q-tag q-tag-muted">Verificable</span>
+            </div>
+            <div class="grid-3">
+              <input type="number" id="p5_cant" min="0" required placeholder="Cantidad total (Ej. 32)" />
+              <input type="text" id="p5_unidad" required placeholder="Unidad (informes, actas, carpetas...)" />
+              <input type="text" id="p5_ref" required placeholder="Respaldo (CITEs / Hojas de Ruta)" />
+            </div>
+          </div>
+
+          <div class="field" id="wrapP6">
+            <div class="q-row">
+              <label class="lbl">6. Si tuvo presupuesto asignado o administró recursos en la Gestión 2026, ¿en qué rango se encuentra su porcentaje de ejecución presupuestaria? *</label>
+              <span class="q-tag">Máx. 15 pts</span>
+            </div>
+            <div class="opt-grid">
+              <label class="opt-item" data-group="p6">
+                <input type="radio" name="p6" value="85-100" />
+                <span>85% - 100%</span>
+                <span class="opt-pts">15 pts</span>
+              </label>
+              <label class="opt-item" data-group="p6">
+                <input type="radio" name="p6" value="65-84" />
+                <span>65% - 84%</span>
+                <span class="opt-pts">11 pts</span>
+              </label>
+              <label class="opt-item" data-group="p6">
+                <input type="radio" name="p6" value="40-64" />
+                <span>40% - 64%</span>
+                <span class="opt-pts">7 pts</span>
+              </label>
+              <label class="opt-item" data-group="p6">
+                <input type="radio" name="p6" value="<40" />
+                <span>Menor al 40%</span>
+                <span class="opt-pts">3 pts</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN 2: POAI -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Sección 2: Cumplimiento del POA Individual (POAI) y Mejora Administrativa</h2>
+            <span class="panel-meta" id="metaSec2">Máximo: 30 pts</span>
+          </div>
+
+          <div class="field">
+            <div class="q-row">
+              <label class="lbl" for="p7">7. Describa los objetivos específicos establecidos en su Programación Operativa Anual Individual (POAI) para la Gestión 2026. *</label>
+              <span class="q-tag q-tag-muted">Respaldo</span>
+            </div>
+            <textarea id="p7" required placeholder="Detalle sus objetivos individuales programados para 2026..."></textarea>
+          </div>
+
+          <div class="field">
+            <div class="q-row">
+              <label class="lbl">8. Del total de actividades y metas programadas en su POAI 2026, ¿qué porcentaje logró ejecutar dentro de los plazos establecidos? *</label>
+              <span class="q-tag" id="tagP8">Máx. 25 pts</span>
+            </div>
+            <div class="opt-grid">
+              <label class="opt-item" data-group="p8">
+                <input type="radio" name="p8" value="90-100" required />
+                <span>90% - 100%</span>
+                <span class="opt-pts" data-p8-i="0">25 pts</span>
+              </label>
+              <label class="opt-item" data-group="p8">
+                <input type="radio" name="p8" value="70-89" />
+                <span>70% - 89%</span>
+                <span class="opt-pts" data-p8-i="1">19 pts</span>
+              </label>
+              <label class="opt-item" data-group="p8">
+                <input type="radio" name="p8" value="50-69" />
+                <span>50% - 69%</span>
+                <span class="opt-pts" data-p8-i="2">12 pts</span>
+              </label>
+              <label class="opt-item" data-group="p8">
+                <input type="radio" name="p8" value="<50" />
+                <span>Menor al 50%</span>
+                <span class="opt-pts" data-p8-i="3">5 pts</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="q-row">
+              <label class="lbl" for="p9">9. En caso de haber incumplido alguna meta de su POAI 2026, detalle cuál fue y justifique técnicamente el motivo del retraso o incumplimiento:</label>
+              <span class="q-tag q-tag-muted" id="tagP9">Opcional si POAI es 90-100%</span>
+            </div>
+            <textarea id="p9" placeholder="Justificación técnica de retrasos o incumplimientos..."></textarea>
+          </div>
+
+          <div class="field">
+            <div class="q-row">
+              <label class="lbl">10. ¿Elaboró o propuso alguna norma, reglamento interno, manual de procedimientos o proyecto de mejora administrativa para el GAM Huanuni en la Gestión 2026? *</label>
+              <span class="q-tag">Máx. 5 pts</span>
+            </div>
+            <div class="opt-grid-3">
+              <label class="opt-item" data-group="p10">
+                <input type="radio" name="p10" value="SI_APROBADO" required />
+                <span>Sí - Aprobado</span>
+                <span class="opt-pts">5 pts</span>
+              </label>
+              <label class="opt-item" data-group="p10">
+                <input type="radio" name="p10" value="SI_REVISION" />
+                <span>Sí - En revisión</span>
+                <span class="opt-pts">3 pts</span>
+              </label>
+              <label class="opt-item" data-group="p10">
+                <input type="radio" name="p10" value="NO" />
+                <span>No propuso</span>
+                <span class="opt-pts">0 pts</span>
+              </label>
+            </div>
+            <div class="sub-box hidden" id="boxP10">
+              <label class="lbl" for="p10_doc" style="margin-bottom:6px;">Nombre del documento y número de nota o resolución *</label>
+              <input type="text" id="p10_doc" placeholder="Ej. Manual de Procedimientos Internos - Nota N.º 025/2026" />
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN 3: SUPERVISIÓN Y CAPACITACIÓN -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Sección 3: Supervisión y Desarrollo de Competencias</h2>
+            <span class="panel-meta">Máximo: 10 pts</span>
+          </div>
+
+          <div class="field">
+            <div class="q-row">
+              <label class="lbl">11. En una escala del 1 al 5, ¿en qué medida considera que su inmediato superior brinda lineamientos claros y resuelve oportunamente sus dudas para el logro de objetivos? *</label>
+              <span class="q-tag q-tag-muted">0 pts (Indicador MAE)</span>
+            </div>
+            <div class="small-muted" style="margin-bottom:8px;">Esta respuesta no suma ni resta puntos a su nota personal; se consolida de forma independiente para la Máxima Autoridad Ejecutiva.</div>
+            <div class="opt-grid-5">
+              <label class="opt-item opt-scale" data-group="p11">
+                <input type="radio" name="p11" value="1" required />
+                <strong>1</strong><span>Nunca</span>
+              </label>
+              <label class="opt-item opt-scale" data-group="p11">
+                <input type="radio" name="p11" value="2" />
+                <strong>2</strong><span>Rara vez</span>
+              </label>
+              <label class="opt-item opt-scale" data-group="p11">
+                <input type="radio" name="p11" value="3" />
+                <strong>3</strong><span>A veces</span>
+              </label>
+              <label class="opt-item opt-scale" data-group="p11">
+                <input type="radio" name="p11" value="4" />
+                <strong>4</strong><span>Casi siempre</span>
+              </label>
+              <label class="opt-item opt-scale" data-group="p11">
+                <input type="radio" name="p11" value="5" />
+                <strong>5</strong><span>Siempre</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="q-row">
+              <label class="lbl">12. Indique la cantidad de cursos, talleres o seminarios realizados en la Gestión 2026 (CENCAP, EGPP u otros acreditados) que aportaron directamente a sus funciones: *</label>
+              <span class="q-tag">Máx. 10 pts</span>
+            </div>
+            <div class="opt-grid">
+              <label class="opt-item" data-group="p14">
+                <input type="radio" name="p14" value="3+" required />
+                <span>3 o más cursos con certificado</span>
+                <span class="opt-pts">10 pts</span>
+              </label>
+              <label class="opt-item" data-group="p14">
+                <input type="radio" name="p14" value="2" />
+                <span>2 cursos con certificado</span>
+                <span class="opt-pts">7 pts</span>
+              </label>
+              <label class="opt-item" data-group="p14">
+                <input type="radio" name="p14" value="1" />
+                <span>1 curso con certificado</span>
+                <span class="opt-pts">4 pts</span>
+              </label>
+              <label class="opt-item" data-group="p14">
+                <input type="radio" name="p14" value="0" />
+                <span>Ningún curso (0)</span>
+                <span class="opt-pts">0 pts</span>
+              </label>
+            </div>
+            <div class="sub-box hidden" id="boxP14">
+              <label class="lbl" for="p14_nombres" style="margin-bottom:6px;">Nombre de los cursos realizados e institución emisora *</label>
+              <textarea id="p14_nombres" placeholder="Detalle los cursos y entidades emisoras para verificación de certificados..."></textarea>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="q-row">
+              <label class="lbl" for="p15">13. Identifique un (1) área, normativa o herramienta técnica vinculada a su puesto en la que requiera capacitación urgente para la Gestión 2027. *</label>
+              <span class="q-tag q-tag-muted">Plan 2027</span>
+            </div>
+            <input type="text" id="p15" required placeholder="Ej. Manejo de SICOES / Ley 1178 / Herramientas informáticas" />
+          </div>
+
+          <div class="field">
+            <div class="q-row">
+              <label class="lbl" for="p16">14. Mencione los temas o normativas en los que posee dominio técnico comprobado y podría actuar como facilitador o capacitador interno del GAM Huanuni. *</label>
+              <span class="q-tag q-tag-muted">Facilitadores</span>
+            </div>
+            <input type="text" id="p16" required placeholder="Ej. Archivo institucional, formulación POA (o escriba 'Ninguno')" />
+          </div>
+        </div>
+
+        <!-- CIERRE Y ENVÍO -->
+        <div class="panel panel-gold">
+          <div class="panel-head">
+            <h2 class="panel-title">Confirmación y Envío de Evaluación (Fase 1)</h2>
+            <span class="panel-meta" id="metaFase1Close">Puntaje Fase 1: 0 / 75 pts</span>
+          </div>
+          <p class="note-text">
+            Nota sobre la calificación final: los datos de asistencia biométrica (10 pts), registro disciplinario / memorándums (10 pts) y verificación de respaldos por su superior (5 pts) serán cargados directamente por el personal verificador autorizado hasta completar la escala oficial de 100 puntos.
+          </p>
+
+          <label class="decl-check">
+            <input type="checkbox" id="chkDecl" required />
+            <span>
+              <strong>Declaración de veracidad:</strong> Confirmo que la información declarada corresponde a mis funciones en la Gestión 2026 y queda sujeta a verificación documental, contraste biométrico y revisión disciplinaria por Recursos Humanos y mi inmediato superior.
+            </span>
+          </label>
+
+          <div id="submitFeedback"></div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary" id="btnEnviarEval">Registrar Evaluación</button>
+            <button type="button" class="btn btn-sec" id="btnPrintWorker" onclick="imprimirComprobanteTrabajador()" disabled>Imprimir / Guardar Comprobante PDF</button>
+          </div>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 2: PANEL DEL SUPERUSUARIO / VERIFICADOR (FASE 2: +25 PTS)    -->
+    <!-- =================================================================== -->
+    <section id="viewAdmin" class="view">
+
+      <!-- LOGIN DEL SUPERUSUARIO -->
+      <div class="panel panel-gold login-box" id="adminLoginPanel">
+        <div class="panel-head">
+          <h2 class="panel-title">Acceso Superusuario y Verificadores</h2>
+        </div>
+        <p class="note-text">
+          Ingrese las credenciales registradas en la hoja <strong>00_Usuarios_Sistema</strong> de la base de datos institucional.
+        </p>
+        <div class="field">
+          <label class="lbl" for="admUser">Usuario</label>
+          <input type="text" id="admUser" placeholder="Ej. superadmin o rrhh" />
+        </div>
+        <div class="field">
+          <label class="lbl" for="admPass">Contraseña</label>
+          <input type="password" id="admPass" placeholder="Ingrese su contraseña" onkeydown="if(event.key==='Enter') loginAdmin()" />
+        </div>
+        <div id="loginFeedback"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnLoginAdmin" onclick="loginAdmin()">Ingresar al Panel</button>
+        </div>
+      </div>
+
+      <!-- PANEL PRINCIPAL DE VERIFICACIÓN -->
+      <div id="adminWorkspace" class="hidden">
+
+        <div class="panel panel-gold" style="padding:16px 20px;">
+          <div class="panel-head" style="margin-bottom:0; padding-bottom:0; border-bottom:none;">
+            <div>
+              <h2 class="panel-title">Centralizador de Verificación y Calificación (Fase 2)</h2>
+              <div class="small-muted" id="adminSessionInfo">Sesión activa</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sec btn-sm" onclick="cargarPanelAdmin()">Actualizar Lista</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="exportarCsvAdmin()">Exportar CSV</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="logoutAdmin()">Cerrar Sesión</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESUMEN DE LOS 80 TRABAJADORES -->
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <div class="kpi-lbl">Total Padrón</div>
+            <div class="kpi-num" id="kTotal">0</div>
+            <div class="kpi-sub">Personal habilitado</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-lbl">Pendientes de Envío</div>
+            <div class="kpi-num" id="kSinEnvio">0</div>
+            <div class="kpi-sub">Aún no rindieron Fase 1</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-lbl">Por Verificar (Fase 2)</div>
+            <div class="kpi-num" id="kPorVerificar">0</div>
+            <div class="kpi-sub">Listos para calificar +25 pts</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-lbl">Verificados (100 pts)</div>
+            <div class="kpi-num" id="kVerificados">0</div>
+            <div class="kpi-sub" id="kPromFinal">Promedio: 0.0 / 100</div>
+          </div>
+        </div>
+
+        <!-- FILTROS Y TABLA -->
+        <div class="panel">
+          <div class="filter-row">
+            <div>
+              <label class="lbl" for="fSearch" style="font-size:0.8rem; margin-bottom:4px;">Buscar por nombre, CI o cargo</label>
+              <input type="text" id="fSearch" placeholder="Escriba para filtrar..." oninput="renderAdminTable()" />
+            </div>
+            <div>
+              <label class="lbl" for="fUnidad" style="font-size:0.8rem; margin-bottom:4px;">Unidad Organizacional</label>
+              <select id="fUnidad" onchange="renderAdminTable()">
+                <option value="">Todas las unidades</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl" for="fEstado" style="font-size:0.8rem; margin-bottom:4px;">Estado</label>
+              <select id="fEstado" onchange="renderAdminTable()">
+                <option value="">Todos los estados</option>
+                <option value="ENVIADO">Enviado (Por verificar)</option>
+                <option value="VERIFICADO">Verificado (Cerrado)</option>
+                <option value="PENDIENTE">Pendiente (Sin enviar)</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" style="height:40px;" onclick="limpiarFiltrosAdmin()">Limpiar</button>
+          </div>
+
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>N°</th>
+                  <th>Nombre Completo</th>
+                  <th>CI</th>
+                  <th>Unidad / Cargo</th>
+                  <th>Mod. Presup.</th>
+                  <th>Estado</th>
+                  <th>Fase 1 (/75)</th>
+                  <th>Fase 2 (/25)</th>
+                  <th>Nota Final</th>
+                  <th>Categoría</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA INSTITUCIONAL (SIN TELÉFONO NI CORREO) -->
+  <footer class="footer-bar">
+    <span>Gobierno Autónomo Municipal de Huanuni - Provincia Pantaleón Dalence, Oruro, Bolivia</span>
+    <span>Evaluación de Desempeño Gestión 2026</span>
+  </footer>
+
+  <!-- BARRA INFERIOR FIJA PARA FASE 1 -->
+  <div class="bottom-bar hidden" id="bottomBar">
+    <div class="bottom-bar-left">
+      <strong id="barModLabel">Modalidad A (Con presupuesto)</strong> — <span id="barCountLabel">0 de 5 ítems puntuables respondidos</span>
+    </div>
+    <div class="bottom-bar-score" id="barScoreLabel">Fase 1: 0 / 75 pts</div>
+  </div>
+
+  <!-- MODAL DE REVISIÓN Y CALIFICACIÓN FASE 2 (+25 PUNTOS) -->
+  <div class="modal-bg hidden" id="verifyModal" onclick="if(event.target===this) cerrarModalVerificacion()">
+    <div class="modal-box">
+      <div class="panel-head">
+        <div>
+          <h3 class="panel-title" id="mTitle">Verificación de Evaluación</h3>
+          <div class="small-muted" id="mSub"></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-sec btn-sm" onclick="imprimirActaVerificada()">Imprimir Acta PDF</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="cerrarModalVerificacion()">Cerrar</button>
+        </div>
+      </div>
+
+      <div id="mDetailArea"></div>
+
+      <div class="grade-panel">
+        <div class="panel-head" style="margin-bottom:12px; padding-bottom:8px;">
+          <h4 class="panel-title" style="font-size:0.93rem;">Calificación Verificada - Fase 2 (Hasta 25 puntos adicionales)</h4>
+          <span class="panel-meta" id="mFase1Meta">Fase 1: 0 / 75 pts</span>
+        </div>
+
+        <div class="grid-4">
+          <div class="field" style="margin-bottom:0;">
+            <label class="lbl" for="vBio" style="font-size:0.82rem; margin-bottom:5px;">Biométrico (0 a 10 pts)</label>
+            <select id="vBio" onchange="actualizarPreviewFinal()">
+              <option value="10">10 pts (0 a 30 min atraso)</option>
+              <option value="7">7 pts (31 a 60 min atraso)</option>
+              <option value="4">4 pts (61 a 120 min atraso)</option>
+              <option value="0">0 pts (Más de 120 min)</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label class="lbl" for="vMem" style="font-size:0.82rem; margin-bottom:5px;">Memorándums (0 a 10 pts)</label>
+            <select id="vMem" onchange="actualizarPreviewFinal()">
+              <option value="10">10 pts (Ninguna llamada)</option>
+              <option value="5">5 pts (1 llamada leve)</option>
+              <option value="0">0 pts (2 o más / grave)</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label class="lbl" for="vSup" style="font-size:0.82rem; margin-bottom:5px;">Verif. Superior (0 a 5 pts)</label>
+            <select id="vSup" onchange="actualizarPreviewFinal()">
+              <option value="5">5 pts (Respaldos completos)</option>
+              <option value="4">4 pts (Respaldos adecuados)</option>
+              <option value="3">3 pts (Respaldos parciales)</option>
+              <option value="2">2 pts (Respaldos mínimos)</option>
+              <option value="1">1 pt (Observado)</option>
+              <option value="0">0 pts (Sin respaldo)</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label class="lbl" for="vAjuste" style="font-size:0.82rem; margin-bottom:5px;">Ajuste / Corrección</label>
+            <input type="number" id="vAjuste" value="0" step="1" min="-50" max="25" oninput="actualizarPreviewFinal()" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+          <label class="lbl" for="vObs" style="font-size:0.82rem; margin-bottom:5px;">Observación oficial de verificación (RR. HH. / Autoridad Superior)</label>
+          <textarea id="vObs" style="min-height:64px;" placeholder="Detalle respaldo biométrico, legajo o justificación de algún ajuste aplicado..."></textarea>
+        </div>
+
+        <div class="final-preview">
+          <div style="font-size:0.88rem; color:var(--text-sec);">
+            Fase 1: <strong id="prevF1" style="color:var(--text-main);">0</strong> +
+            Fase 2: <strong id="prevF2" style="color:var(--text-main);">0</strong> +
+            Ajuste: <strong id="prevAj" style="color:var(--text-main);">0</strong>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:1.15rem; font-weight:700; color:var(--gold-light);" id="prevFinal">0 / 100</span>
+            <span class="pill pill-info" id="prevCat">Sin calificar</span>
+          </div>
+        </div>
+
+        <div id="verifyFeedback"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnGuardarVerif" onclick="guardarVerificacion()">Guardar Verificación Oficial</button>
+          <button type="button" class="btn btn-ghost" onclick="cerrarModalVerificacion()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÁREA OCULTA PARA IMPRESIÓN / PDF -->
+  <div id="printArea"></div>
+
+  <script>
+    // =========================================================================
+    // PEGAR AQUÍ LA URL DE TU APLICACIÓN WEB DE GOOGLE APPS SCRIPT (termina en /exec)
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxkGhmct1dV7yQyEddVhfpYruz_xD8ntL0wEPu8kRPHBXByJnQckAVcjJadzz-6U43a/exec";
+
+    // Estado en memoria
+    let activeWorker = null;
+    let currentModality = "CON";
+    let lastReceipt = null;
+
+    let adminAuth = null; // { usuario, clave, nombre, rol }
+    let adminList = [];
+    let currentVerifyItem = null;
+
+    // Tablas exactas Fase 1 (Máximo 75 puntos en ambas modalidades)
+    const MAP_FASE1 = {
+      CON: {
+        p3:  { "90-100": 20, "75-89": 15, "50-74": 10, "<50": 4 },
+        p6:  { "85-100": 15, "65-84": 11, "40-64": 7,  "<40": 3 },
+        p8:  { "90-100": 25, "70-89": 19, "50-69": 12, "<50": 5 },
+        p10: { "SI_APROBADO": 5, "SI_REVISION": 3, "NO": 0 },
+        p14: { "3+": 10, "2": 7, "1": 4, "0": 0 }
+      },
+      SIN: {
+        p3:  { "90-100": 25, "75-89": 19, "50-74": 13, "<50": 5 },
+        p6:  {},
+        p8:  { "90-100": 35, "70-89": 26, "50-69": 18, "<50": 7 },
+        p10: { "SI_APROBADO": 5, "SI_REVISION": 3, "NO": 0 },
+        p14: { "3+": 10, "2": 7, "1": 4, "0": 0 }
+      }
+    };
+
+    // Llamada segura a Apps Script (text/plain evita error CORS preflight en GitHub Pages)
+    async function apiCall(payload) {
+      if (!SCRIPT_URL || SCRIPT_URL.indexOf("https://script.google.com/macros/s/") !== 0) {
+        throw new Error("Falta configurar la URL /exec de Google Apps Script en la constante SCRIPT_URL del archivo HTML.");
+      }
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        throw new Error("Error de comunicación con el servidor (" + res.status + ").");
+      }
+      return await res.json();
+    }
+
+    function setMainView(view) {
+      document.getElementById("viewWorker").classList.toggle("active", view === "worker");
+      document.getElementById("viewAdmin").classList.toggle("active", view === "admin");
+      document.getElementById("tabWorker").classList.toggle("active", view === "worker");
+      document.getElementById("tabAdmin").classList.toggle("active", view === "admin");
+
+      const showBar = (view === "worker" && activeWorker !== null);
+      document.getElementById("bottomBar").classList.toggle("hidden", !showBar);
+    }
+
+    // =========================================================================
+    // MÓDULO 1: BÚSQUEDA POR CI Y LLENADO DEL TRABAJADOR
+    // =========================================================================
+    async function buscarPorCI() {
+      const ciVal = document.getElementById("ciInput").value.trim();
+      const fb = document.getElementById("ciFeedback");
+      const btn = document.getElementById("btnBuscarCI");
+      fb.innerHTML = "";
+
+      if (ciVal.length < 4) {
+        fb.innerHTML = `<div class="msg msg-err">Ingrese un número de carnet válido.</div>`;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Verificando...";
+
+      try {
+        const res = await apiCall({ action: "buscar_ci", ci: ciVal });
+        if (!res.ok) {
+          fb.innerHTML = `<div class="msg msg-err">${esc(res.error)}</div>`;
+          return;
+        }
+
+        const t = res.trabajador;
+        if (res.yaEnviado) {
+          fb.innerHTML = `
+            <div class="msg msg-warn">
+              <strong>Evaluación ya registrada:</strong> ${esc(t.nombre)} (CI ${esc(t.ci)}) ya envió su evaluación.<br/>
+              Código: <strong>${esc(t.codigoEvaluacion || "Registrado")}</strong> | Fecha: ${esc(t.fechaEnvio || "—")} | Estado actual: <strong>${esc(t.estadoEnvio)}</strong>.
+            </div>
+          `;
+          return;
+        }
+
+        activeWorker = t;
+        document.getElementById("workerSummaryBox").innerHTML = `
+          <div><span>Nombre Completo</span><strong>${esc(t.nombre)}</strong></div>
+          <div><span>Cédula de Identidad</span><strong>${esc(t.ci)}</strong></div>
+          <div><span>Modalidad Contractual</span><strong>${esc(t.contrato)}</strong></div>
+          <div><span>Unidad Organizacional</span><strong>${esc(t.unidad)}</strong></div>
+          <div><span>Rol / Cargo</span><strong>${esc(t.cargo)}</strong></div>
+          <div><span>Estado en Padrón</span><strong>${esc(t.estadoEnvio)}</strong></div>
+        `;
+        document.getElementById("jefeInput").value = t.jefe || "";
+        document.getElementById("ciLookupPanel").classList.add("hidden");
+        document.getElementById("evalForm").classList.remove("hidden");
+        document.getElementById("bottomBar").classList.remove("hidden");
+        setModality("CON");
+        recalcFase1();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+      } catch (err) {
+        fb.innerHTML = `<div class="msg msg-err">${esc(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Verificar Carnet";
+      }
+    }
+
+    function cambiarTrabajador() {
+      activeWorker = null;
+      lastReceipt = null;
+      document.getElementById("evalForm").reset();
+      document.querySelectorAll(".opt-item").forEach(el => el.classList.remove("selected"));
+      document.getElementById("submitFeedback").innerHTML = "";
+      document.getElementById("btnPrintWorker").disabled = true;
+      document.getElementById("btnEnviarEval").disabled = false;
+      document.getElementById("evalForm").classList.add("hidden");
+      document.getElementById("bottomBar").classList.add("hidden");
+      document.getElementById("ciLookupPanel").classList.remove("hidden");
+      document.getElementById("ciInput").value = "";
+      document.getElementById("ciFeedback").innerHTML = "";
+      document.getElementById("ciInput").focus();
+    }
+
+    function setModality(mod) {
+      currentModality = mod;
+      const isCon = (mod === "CON");
+
+      document.getElementById("btnModCon").classList.toggle("active", isCon);
+      document.getElementById("btnModSin").classList.toggle("active", !isCon);
+
+      const wrapP6 = document.getElementById("wrapP6");
+      wrapP6.classList.toggle("hidden", !isCon);
+      document.querySelectorAll('input[name="p6"]').forEach(r => {
+        r.required = isCon;
+        if (!isCon) {
+          r.checked = false;
+          r.closest(".opt-item").classList.remove("selected");
+        }
+      });
+
+      const p3Vals = isCon ? [20, 15, 10, 4] : [25, 19, 13, 5];
+      const p8Vals = isCon ? [25, 19, 12, 5] : [35, 26, 18, 7];
+
+      document.querySelectorAll("[data-p3-i]").forEach(el => {
+        el.textContent = p3Vals[Number(el.dataset.p3I)] + " pts";
+      });
+      document.querySelectorAll("[data-p8-i]").forEach(el => {
+        el.textContent = p8Vals[Number(el.dataset.p8I)] + " pts";
+      });
+
+      document.getElementById("tagP3").textContent = isCon ? "Máx. 20 pts" : "Máx. 25 pts (+5)";
+      document.getElementById("tagP8").textContent = isCon ? "Máx. 25 pts" : "Máx. 35 pts (+10)";
+      document.getElementById("metaSec1").textContent = isCon ? "Máximo: 35 pts" : "Máximo: 25 pts";
+      document.getElementById("metaSec2").textContent = isCon ? "Máximo: 30 pts" : "Máximo: 40 pts";
+      document.getElementById("barModLabel").textContent = isCon
+        ? "Modalidad A (Con presupuesto)"
+        : "Modalidad B (Sin presupuesto)";
+
+      recalcFase1();
+    }
+
+    document.querySelectorAll('.opt-item input[type="radio"]').forEach(radio => {
+      radio.addEventListener("change", () => {
+        document.querySelectorAll(`input[name="${radio.name}"]`).forEach(r => {
+          r.closest(".opt-item").classList.toggle("selected", r.checked);
+        });
+        updateConditionals();
+        recalcFase1();
+      });
+    });
+
+    function getRadio(name) {
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : "";
+    }
+
+    function updateConditionals() {
+      const p3 = getRadio("p3");
+      const reqP4 = (p3 && p3 !== "90-100");
+      document.getElementById("p4_obj").required = reqP4;
+      document.getElementById("p4_causa").required = reqP4;
+      document.getElementById("tagP4").textContent = reqP4 ? "Obligatorio (POA menor a 90%)" : "Opcional si POA es 90-100%";
+
+      const p8 = getRadio("p8");
+      const reqP9 = (p8 && p8 !== "90-100");
+      document.getElementById("p9").required = reqP9;
+      document.getElementById("tagP9").textContent = reqP9 ? "Obligatorio (POAI menor a 90%)" : "Opcional si POAI es 90-100%";
+
+      const p10 = getRadio("p10");
+      const showP10 = (p10 === "SI_APROBADO" || p10 === "SI_REVISION");
+      document.getElementById("boxP10").classList.toggle("hidden", !showP10);
+      document.getElementById("p10_doc").required = showP10;
+
+      const p14 = getRadio("p14");
+      const showP14 = (p14 === "1" || p14 === "2" || p14 === "3+");
+      document.getElementById("boxP14").classList.toggle("hidden", !showP14);
+      document.getElementById("p14_nombres").required = showP14;
+    }
+
+    function recalcFase1() {
+      const m = MAP_FASE1[currentModality];
+      const v3 = getRadio("p3");
+      const v6 = currentModality === "CON" ? getRadio("p6") : "N/A";
+      const v8 = getRadio("p8");
+      const v10 = getRadio("p10");
+      const v14 = getRadio("p14");
+
+      const pts = {
+        p3:  v3  ? (m.p3[v3]  || 0) : 0,
+        p6:  (currentModality === "CON" && v6) ? (m.p6[v6] || 0) : 0,
+        p8:  v8  ? (m.p8[v8]  || 0) : 0,
+        p10: v10 ? (m.p10[v10] || 0) : 0,
+        p14: v14 ? (m.p14[v14] || 0) : 0
+      };
+
+      const total = pts.p3 + pts.p6 + pts.p8 + pts.p10 + pts.p14;
+      const reqArr = currentModality === "CON" ? [v3, v6, v8, v10, v14] : [v3, v8, v10, v14];
+      const done = reqArr.filter(Boolean).length;
+
+      document.getElementById("barCountLabel").textContent = `${done} de ${reqArr.length} ítems puntuables respondidos`;
+      document.getElementById("barScoreLabel").textContent = `Fase 1: ${total} / 75 pts`;
+      document.getElementById("metaFase1Close").textContent = `Puntaje Fase 1: ${total} / 75 pts`;
+
+      return { pts, total };
+    }
+
+    document.getElementById("evalForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      updateConditionals();
+      const fb = document.getElementById("submitFeedback");
+      fb.innerHTML = "";
+
+      if (!activeWorker) return;
+      if (!e.target.checkValidity()) {
+        e.target.reportValidity();
+        fb.innerHTML = `<div class="msg msg-err">Complete todos los campos obligatorios marcados con (*) antes de registrar su evaluación.</div>`;
+        return;
+      }
+
+      const btn = document.getElementById("btnEnviarEval");
+      btn.disabled = true;
+      btn.textContent = "Registrando en base de datos...";
+
+      const payloadData = {
+        ci: activeWorker.ci,
+        jefe: document.getElementById("jefeInput").value.trim(),
+        modalidad: currentModality,
+        p1: document.getElementById("p1").value.trim(),
+        p2: [
+          document.getElementById("p2_1").value.trim(),
+          document.getElementById("p2_2").value.trim(),
+          document.getElementById("p2_3").value.trim()
+        ].join(" | "),
+        p3: getRadio("p3"),
+        p4_obj: document.getElementById("p4_obj").value.trim() || "Ninguno",
+        p4_causa: document.getElementById("p4_causa").value || "No aplica",
+        p5_cant: document.getElementById("p5_cant").value,
+        p5_unidad: document.getElementById("p5_unidad").value.trim(),
+        p5_ref: document.getElementById("p5_ref").value.trim(),
+        p6: currentModality === "CON" ? getRadio("p6") : "No aplica",
+        p7: document.getElementById("p7").value.trim(),
+        p8: getRadio("p8"),
+        p9: document.getElementById("p9").value.trim() || "Sin incumplimientos",
+        p10: getRadio("p10"),
+        p10_doc: document.getElementById("p10_doc").value.trim() || "No aplica",
+        p11: Number(getRadio("p11")),
+        p14: getRadio("p14"),
+        p14_nombres: document.getElementById("p14_nombres").value.trim() || "Ninguno",
+        p15: document.getElementById("p15").value.trim(),
+        p16: document.getElementById("p16").value.trim()
+      };
+
+      try {
+        const res = await apiCall({ action: "enviar_evaluacion", data: payloadData });
+        if (!res.ok) {
+          fb.innerHTML = `<div class="msg msg-err">${esc(res.error)}</div>`;
+          btn.disabled = false;
+          btn.textContent = "Registrar Evaluación";
+          return;
+        }
+
+        lastReceipt = {
+          codigo: res.codigo,
+          fechaEnvio: res.fechaEnvio,
+          trabajador: activeWorker,
+          data: payloadData,
+          desglose: res.desglose
+        };
+
+        fb.innerHTML = `
+          <div class="msg msg-ok">
+            <strong>Registro completado con éxito.</strong><br/>
+            Código oficial: <strong>${esc(res.codigo)}</strong> | Fecha: ${esc(res.fechaEnvio)}<br/>
+            Puntaje preliminar Fase 1: <strong>${res.desglose.fase1} / 75 puntos</strong> (pendiente de calificación de 25 puntos por RR. HH. y Superior).
+          </div>
+        `;
+        btn.textContent = "Evaluación Registrada";
+        document.getElementById("btnPrintWorker").disabled = false;
+      } catch (err) {
+        fb.innerHTML = `<div class="msg msg-err">${esc(err.message)}</div>`;
+        btn.disabled = false;
+        btn.textContent = "Registrar Evaluación";
+      }
+    });
+
+    function imprimirComprobanteTrabajador() {
+      if (!lastReceipt) return;
+      const r = lastReceipt;
+      const t = r.trabajador;
+      const d = r.data;
+      const g = r.desglose;
+      document.getElementById("printArea").innerHTML = `
+        <h1>GOBIERNO AUTÓNOMO MUNICIPAL DE HUANUNI</h1>
+        <h2>COMPROBANTE DE EVALUACIÓN DE DESEMPEÑO (FASE 1) - GESTIÓN 2026</h2>
+        <table>
+          <tr><th>Código de Registro</th><td>${esc(r.codigo)}</td><th>Fecha y Hora</th><td>${esc(r.fechaEnvio)}</td></tr>
+          <tr><th>Servidor Público</th><td>${esc(t.nombre)}</td><th>CI</th><td>${esc(t.ci)}</td></tr>
+          <tr><th>Unidad Organizacional</th><td>${esc(t.unidad)}</td><th>Cargo</th><td>${esc(t.cargo)}</td></tr>
+          <tr><th>Modalidad Contractual</th><td>${esc(t.contrato)}</td><th>Inmediato Superior</th><td>${esc(d.jefe)}</td></tr>
+          <tr><th>Modalidad Presupuestaria</th><td>${d.modalidad === "CON" ? "Modalidad A (Con Presupuesto)" : "Modalidad B (Sin Presupuesto)"}</td><th>Estado</th><td>PENDIENTE DE VERIFICACIÓN (FASE 2)</td></tr>
+        </table>
+        <table>
+          <tr><th>Criterio Fase 1 (Evaluación del Servidor Público)</th><th>Respuesta</th><th>Puntaje</th></tr>
+          <tr><td>P3. Cumplimiento Global POA 2026</td><td>${esc(d.p3)}</td><td>${g.ptsP3}</td></tr>
+          <tr><td>P6. Ejecución Presupuestaria 2026</td><td>${esc(d.p6)}</td><td>${g.ptsP6}</td></tr>
+          <tr><td>P8. Cumplimiento POAI en Plazos</td><td>${esc(d.p8)}</td><td>${g.ptsP8}</td></tr>
+          <tr><td>P10. Propuesta de Norma / Mejora</td><td>${esc(d.p10)} (${esc(d.p10_doc)})</td><td>${g.ptsP10}</td></tr>
+          <tr><td>P14. Capacitación Pertinente 2026</td><td>${esc(d.p14)} cursos</td><td>${g.ptsP14}</td></tr>
+          <tr><th colspan="2">SUBTOTAL FASE 1 (SOBRE 75 PUNTOS)</th><th>${g.fase1} / 75</th></tr>
+          <tr><td colspan="2">Fase 2 pendiente: Biométrico (10) + Memorándums (10) + Verificación Superior (5)</td><td>Pendiente (/25)</td></tr>
+        </table>
+        <p style="font-size:8.6pt;">
+          <strong>Productos concluidos (P5):</strong> ${esc(d.p5_cant)} ${esc(d.p5_unidad)} | Respaldo: ${esc(d.p5_ref)}<br/>
+          <strong>Necesidad capacitación 2027:</strong> ${esc(d.p15)} | <strong>Facilitador interno:</strong> ${esc(d.p16)}
+        </p>
+        <div class="sig-row">
+          <div><div class="sig-line">Servidor Público Evaluado<br/>${esc(t.nombre)}</div></div>
+          <div><div class="sig-line">Inmediato Superior<br/>${esc(d.jefe)}</div></div>
+          <div><div class="sig-line">Jefatura de Recursos Humanos<br/>Verificación Biométrico y Legajo</div></div>
+        </div>
+      `;
+      window.print();
+    }
+
+    // =========================================================================
+    // MÓDULO 2: SUPERUSUARIO / VERIFICADOR (FASE 2 - HASTA 100 PUNTOS)
+    // =========================================================================
+    async function loginAdmin() {
+      const usuario = document.getElementById("admUser").value.trim();
+      const clave   = document.getElementById("admPass").value.trim();
+      const fb      = document.getElementById("loginFeedback");
+      const btn     = document.getElementById("btnLoginAdmin");
+      fb.innerHTML = "";
+
+      if (!usuario || !clave) {
+        fb.innerHTML = `<div class="msg msg-err">Ingrese usuario y contraseña.</div>`;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Validando acceso...";
+
+      try {
+        const res = await apiCall({ action: "login_admin", usuario, clave });
+        if (!res.ok) {
+          fb.innerHTML = `<div class="msg msg-err">${esc(res.error)}</div>`;
+          return;
+        }
+        adminAuth = { usuario, clave, nombre: res.usuario.nombre, rol: res.usuario.rol };
+        document.getElementById("adminSessionInfo").textContent = `Sesión activa: ${adminAuth.nombre} (${adminAuth.rol})`;
+        document.getElementById("adminLoginPanel").classList.add("hidden");
+        document.getElementById("adminWorkspace").classList.remove("hidden");
+        await cargarPanelAdmin();
+      } catch (err) {
+        fb.innerHTML = `<div class="msg msg-err">${esc(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Ingresar al Panel";
+      }
+    }
+
+    function logoutAdmin() {
+      adminAuth = null;
+      adminList = [];
+      document.getElementById("admPass").value = "";
+      document.getElementById("adminWorkspace").classList.add("hidden");
+      document.getElementById("adminLoginPanel").classList.remove("hidden");
+    }
+
+    async function cargarPanelAdmin() {
+      if (!adminAuth) return;
+      const tb = document.getElementById("adminTableBody");
+      tb.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:18px; color:var(--text-muted);">Cargando padrón y evaluaciones desde Google Sheets...</td></tr>`;
+
+      try {
+        const res = await apiCall({
+          action: "listar_panel",
+          usuario: adminAuth.usuario,
+          clave: adminAuth.clave
+        });
+        if (!res.ok) {
+          tb.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:18px; color:var(--st-err-tx);">${esc(res.error)}</td></tr>`;
+          return;
+        }
+
+        adminList = res.listado || [];
+        poblarFiltroUnidades();
+        actualizarKpisAdmin();
+        renderAdminTable();
+      } catch (err) {
+        tb.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:18px; color:var(--st-err-tx);">${esc(err.message)}</td></tr>`;
+      }
+    }
+
+    function poblarFiltroUnidades() {
+      const sel = document.getElementById("fUnidad");
+      const prev = sel.value;
+      const unidades = [...new Set(adminList.map(x => x.unidad).filter(Boolean))].sort();
+      sel.innerHTML = `<option value="">Todas las unidades (${unidades.length})</option>` +
+        unidades.map(u => `<option value="${esc(u)}">${esc(u)}</option>`).join("");
+      sel.value = prev;
+    }
+
+    function limpiarFiltrosAdmin() {
+      document.getElementById("fSearch").value = "";
+      document.getElementById("fUnidad").value = "";
+      document.getElementById("fEstado").value = "";
+      renderAdminTable();
+    }
+
+    function actualizarKpisAdmin() {
+      const total = adminList.length;
+      const sinEnvio = adminList.filter(x => !x.evaluacion).length;
+      const porVerif = adminList.filter(x => x.evaluacion && x.evaluacion.estadoVerificacion !== "VERIFICADO").length;
+      const verifs   = adminList.filter(x => x.evaluacion && x.evaluacion.estadoVerificacion === "VERIFICADO");
+      const prom = verifs.length
+        ? (verifs.reduce((a, b) => a + Number(b.evaluacion.notaFinal || 0), 0) / verifs.length).toFixed(1)
+        : "0.0";
+
+      document.getElementById("kTotal").textContent = total;
+      document.getElementById("kSinEnvio").textContent = sinEnvio;
+      document.getElementById("kPorVerificar").textContent = porVerif;
+      document.getElementById("kVerificados").textContent = verifs.length;
+      document.getElementById("kPromFinal").textContent = `Promedio verificado: ${prom} / 100`;
+    }
+
+    function pillForEstado(st) {
+      if (st === "VERIFICADO") return `<span class="pill pill-ok">Verificado</span>`;
+      if (st === "ENVIADO") return `<span class="pill pill-warn">Por Verificar</span>`;
+      return `<span class="pill pill-info">Pendiente</span>`;
+    }
+
+    function pillForCat(cat) {
+      if (cat === "Excelente") return `<span class="pill pill-ok">Excelente</span>`;
+      if (cat === "Bueno") return `<span class="pill pill-info">Bueno</span>`;
+      if (cat === "Suficiente") return `<span class="pill pill-warn">Suficiente</span>`;
+      if (cat === "En Observación") return `<span class="pill pill-err">En Observación</span>`;
+      return `<span style="color:var(--text-muted);">—</span>`;
+    }
+
+    function renderAdminTable() {
+      const q = document.getElementById("fSearch").value.trim().toLowerCase();
+      const u = document.getElementById("fUnidad").value;
+      const st = document.getElementById("fEstado").value;
+
+      const filtered = adminList.filter(item => {
+        const estReal = !item.evaluacion
+          ? "PENDIENTE"
+          : (item.evaluacion.estadoVerificacion === "VERIFICADO" ? "VERIFICADO" : "ENVIADO");
+        const mQ = !q ||
+          item.nombre.toLowerCase().includes(q) ||
+          item.ci.toLowerCase().includes(q) ||
+          item.cargo.toLowerCase().includes(q);
+        const mU = !u || item.unidad === u;
+        const mS = !st || estReal === st;
+        return mQ && mU && mS;
+      });
+
+      const tb = document.getElementById("adminTableBody");
+      if (!filtered.length) {
+        tb.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:18px; color:var(--text-muted);">No hay registros que coincidan con el filtro.</td></tr>`;
+        return;
+      }
+
+      tb.innerHTML = filtered.map(item => {
+        const ev = item.evaluacion;
+        const estReal = !ev ? "PENDIENTE" : (ev.estadoVerificacion === "VERIFICADO" ? "VERIFICADO" : "ENVIADO");
+        const modTxt = !ev ? "—" : (ev.modalidad === "CON" ? "Mod. A (Con)" : "Mod. B (Sin)");
+        const f1 = ev ? `${ev.puntajeFase1} / 75` : "—";
+        const f2 = (ev && ev.estadoVerificacion === "VERIFICADO")
+          ? `${Number(ev.ptsBiometrico || 0) + Number(ev.ptsMemorandums || 0) + Number(ev.ptsSuperior || 0)} / 25`
+          : "—";
+        const nf = (ev && ev.estadoVerificacion === "VERIFICADO")
+          ? `<strong style="color:var(--gold-light);">${ev.notaFinal} / 100</strong>`
+          : "—";
+        const catHtml = (ev && ev.estadoVerificacion === "VERIFICADO") ? pillForCat(ev.categoriaFinal) : `<span style="color:var(--text-muted);">—</span>`;
+
+        const btnAccion = ev
+          ? `<button type="button" class="btn ${estReal === "VERIFICADO" ? "btn-ghost" : "btn-primary"} btn-sm" onclick="abrirModalVerificacion('${esc(item.ci)}')">${estReal === "VERIFICADO" ? "Ver / Editar" : "Verificar"}</button>`
+          : `<span style="font-size:0.77rem; color:var(--text-muted);">Sin envío</span>`;
+
+        return `
+          <tr>
+            <td>${esc(item.nro)}</td>
+            <td><strong>${esc(item.nombre)}</strong></td>
+            <td>${esc(item.ci)}</td>
+            <td>${esc(item.unidad)}<br/><span style="font-size:0.74rem; color:var(--text-muted);">${esc(item.cargo)}</span></td>
+            <td>${modTxt}</td>
+            <td>${pillForEstado(estReal)}</td>
+            <td>${f1}</td>
+            <td>${f2}</td>
+            <td>${nf}</td>
+            <td>${catHtml}</td>
+            <td>${btnAccion}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function abrirModalVerificacion(ci) {
+      const item = adminList.find(x => x.ci === ci);
+      if (!item || !item.evaluacion) return;
+      currentVerifyItem = item;
+      const ev = item.evaluacion;
+
+      document.getElementById("mTitle").textContent = `${item.nombre} (CI: ${item.ci})`;
+      document.getElementById("mSub").textContent = `${item.cargo} | ${item.unidad} | Código: ${ev.codigo} | Enviado: ${ev.fechaEnvio}`;
+      document.getElementById("mFase1Meta").textContent = `Fase 1 declarada: ${ev.puntajeFase1} / 75 pts`;
+
+      document.getElementById("mDetailArea").innerHTML = `
+        <div class="detail-card">
+          <h4>Resumen Fase 1 (${ev.modalidad === "CON" ? "Modalidad A - Con Presupuesto" : "Modalidad B - Sin Presupuesto"})</h4>
+          <div class="detail-line">
+            <strong>POA (P3):</strong> ${ev.ptsP3} pts (${esc(ev.p3)}) &nbsp;|&nbsp;
+            <strong>Presupuesto (P6):</strong> ${ev.ptsP6} (${esc(ev.p6)}) &nbsp;|&nbsp;
+            <strong>POAI (P8):</strong> ${ev.ptsP8} pts (${esc(ev.p8)}) &nbsp;|&nbsp;
+            <strong>Mejora (P10):</strong> ${ev.ptsP10} pts &nbsp;|&nbsp;
+            <strong>Capacitación (P14):</strong> ${ev.ptsP14} pts
+          </div>
+          <div class="detail-line">
+            <strong>Inmediato Superior declarado:</strong> ${esc(ev.jefe || "No especificado")} &nbsp;|&nbsp;
+            <strong>Indicador P11 (Liderazgo sobre 5):</strong> ${esc(ev.p11)} / 5
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <h4>Sección 1 y 2 - Objetivos, Entregables y Propuestas declaradas</h4>
+          <div class="detail-line"><strong>P1. Objetivos POA:</strong> ${esc(ev.p1)}</div>
+          <div class="detail-line"><strong>P2. Funciones clave:</strong> ${esc(ev.p2)}</div>
+          <div class="detail-line"><strong>P4. Incumplimientos POA:</strong> ${esc(ev.p4_obj)} (Causa: ${esc(ev.p4_causa)})</div>
+          <div class="detail-line"><strong>P5. Productos y respaldo:</strong> ${esc(ev.p5_cant)} ${esc(ev.p5_unidad)} — <strong>Respaldo:</strong> ${esc(ev.p5_ref)}</div>
+          <div class="detail-line"><strong>P7. Objetivos POAI:</strong> ${esc(ev.p7)}</div>
+          <div class="detail-line"><strong>P9. Justificación POAI:</strong> ${esc(ev.p9)}</div>
+          <div class="detail-line"><strong>P10. Documento propuesto:</strong> ${esc(ev.p10)} — ${esc(ev.p10_doc)}</div>
+        </div>
+
+        <div class="detail-card">
+          <h4>Sección 3 - Capacitación 2026 y Proyección 2027</h4>
+          <div class="detail-line"><strong>P14. Cursos declarados (${esc(ev.p14)}):</strong> ${esc(ev.p14_nombres)}</div>
+          <div class="detail-line"><strong>P15. Capacitación urgente 2027:</strong> ${esc(ev.p15)}</div>
+          <div class="detail-line"><strong>P16. Dominio como facilitador interno:</strong> ${esc(ev.p16)}</div>
+        </div>
+      `;
+
+      document.getElementById("vBio").value = (ev.ptsBiometrico !== "" && ev.ptsBiometrico !== undefined) ? String(ev.ptsBiometrico) : "10";
+      document.getElementById("vMem").value = (ev.ptsMemorandums !== "" && ev.ptsMemorandums !== undefined) ? String(ev.ptsMemorandums) : "10";
+      document.getElementById("vSup").value = (ev.ptsSuperior !== "" && ev.ptsSuperior !== undefined) ? String(ev.ptsSuperior) : "5";
+      document.getElementById("vAjuste").value = ev.ajuste || 0;
+      document.getElementById("vObs").value = ev.observacion || "";
+      document.getElementById("verifyFeedback").innerHTML = "";
+
+      actualizarPreviewFinal();
+      document.getElementById("verifyModal").classList.remove("hidden");
+    }
+
+    function cerrarModalVerificacion() {
+      document.getElementById("verifyModal").classList.add("hidden");
+      currentVerifyItem = null;
+    }
+
+    function calcCategoria(n) {
+      if (n >= 90) return { label: "Excelente", cls: "pill-ok" };
+      if (n >= 75) return { label: "Bueno", cls: "pill-info" };
+      if (n >= 51) return { label: "Suficiente", cls: "pill-warn" };
+      return { label: "En Observación", cls: "pill-err" };
+    }
+
+    function actualizarPreviewFinal() {
+      if (!currentVerifyItem || !currentVerifyItem.evaluacion) return;
+      const f1  = Number(currentVerifyItem.evaluacion.puntajeFase1 || 0);
+      const bio = Number(document.getElementById("vBio").value || 0);
+      const mem = Number(document.getElementById("vMem").value || 0);
+      const sup = Number(document.getElementById("vSup").value || 0);
+      const aj  = Number(document.getElementById("vAjuste").value || 0);
+      const f2  = bio + mem + sup;
+      const fin = Math.max(0, Math.min(100, Math.round((f1 + f2 + aj) * 10) / 10));
+      const cat = calcCategoria(fin);
+
+      document.getElementById("prevF1").textContent = f1;
+      document.getElementById("prevF2").textContent = f2;
+      document.getElementById("prevAj").textContent = aj;
+      document.getElementById("prevFinal").textContent = `${fin} / 100`;
+      const catEl = document.getElementById("prevCat");
+      catEl.textContent = cat.label;
+      catEl.className = "pill " + cat.cls;
+    }
+
+    async function guardarVerificacion() {
+      if (!adminAuth || !currentVerifyItem || !currentVerifyItem.evaluacion) return;
+      const ev = currentVerifyItem.evaluacion;
+      const fb = document.getElementById("verifyFeedback");
+      const btn = document.getElementById("btnGuardarVerif");
+      fb.innerHTML = "";
+
+      btn.disabled = true;
+      btn.textContent = "Guardando en Google Sheets...";
+
+      try {
+        const res = await apiCall({
+          action: "guardar_verificacion",
+          usuario: adminAuth.usuario,
+          clave: adminAuth.clave,
+          verificacion: {
+            codigo: ev.codigo,
+            ci: currentVerifyItem.ci,
+            ptsBiometrico: Number(document.getElementById("vBio").value || 0),
+            ptsMemorandums: Number(document.getElementById("vMem").value || 0),
+            ptsSuperior: Number(document.getElementById("vSup").value || 0),
+            ajuste: Number(document.getElementById("vAjuste").value || 0),
+            observacion: document.getElementById("vObs").value.trim()
+          }
+        });
+
+        if (!res.ok) {
+          fb.innerHTML = `<div class="msg msg-err">${esc(res.error)}</div>`;
+          return;
+        }
+
+        fb.innerHTML = `<div class="msg msg-ok">Verificación guardada correctamente. Nota oficial consolidada: <strong>${res.notaFinal} / 100 (${esc(res.categoria)})</strong>.</div>`;
+        await cargarPanelAdmin();
+      } catch (err) {
+        fb.innerHTML = `<div class="msg msg-err">${esc(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Guardar Verificación Oficial";
+      }
+    }
+
+    function imprimirActaVerificada() {
+      if (!currentVerifyItem || !currentVerifyItem.evaluacion) return;
+      const t = currentVerifyItem;
+      const ev = t.evaluacion;
+      const bio = Number(document.getElementById("vBio").value || 0);
+      const mem = Number(document.getElementById("vMem").value || 0);
+      const sup = Number(document.getElementById("vSup").value || 0);
+      const aj  = Number(document.getElementById("vAjuste").value || 0);
+      const obs = document.getElementById("vObs").value.trim();
+      const fin = Math.max(0, Math.min(100, Math.round((ev.puntajeFase1 + bio + mem + sup + aj) * 10) / 10));
+      const cat = calcCategoria(fin).label;
+
+      document.getElementById("printArea").innerHTML = `
+        <h1>GOBIERNO AUTÓNOMO MUNICIPAL DE HUANUNI</h1>
+        <h2>ACTA CONSOLIDADA DE EVALUACIÓN DE DESEMPEÑO - GESTIÓN 2026</h2>
+        <table>
+          <tr><th>Código</th><td>${esc(ev.codigo)}</td><th>Fecha Envío</th><td>${esc(ev.fechaEnvio)}</td></tr>
+          <tr><th>Servidor Público</th><td>${esc(t.nombre)}</td><th>CI</th><td>${esc(t.ci)}</td></tr>
+          <tr><th>Unidad</th><td>${esc(t.unidad)}</td><th>Cargo</th><td>${esc(t.cargo)}</td></tr>
+          <tr><th>Modalidad Presup.</th><td>${ev.modalidad === "CON" ? "Modalidad A (Con Presupuesto)" : "Modalidad B (Sin Presupuesto)"}</td><th>Inmediato Superior</th><td>${esc(ev.jefe)}</td></tr>
+        </table>
+        <table>
+          <tr><th>Bloque / Criterio</th><th>Detalle</th><th>Puntaje</th></tr>
+          <tr><td>Fase 1 - POA Global (P3)</td><td>${esc(ev.p3)}</td><td>${ev.ptsP3}</td></tr>
+          <tr><td>Fase 1 - Presupuesto (P6)</td><td>${esc(ev.p6)}</td><td>${ev.ptsP6}</td></tr>
+          <tr><td>Fase 1 - POAI en Plazos (P8)</td><td>${esc(ev.p8)}</td><td>${ev.ptsP8}</td></tr>
+          <tr><td>Fase 1 - Mejora Institucional (P10)</td><td>${esc(ev.p10)}</td><td>${ev.ptsP10}</td></tr>
+          <tr><td>Fase 1 - Capacitación (P14)</td><td>${esc(ev.p14)} cursos</td><td>${ev.ptsP14}</td></tr>
+          <tr><th>SUBTOTAL FASE 1</th><th>Declaración del servidor público</th><th>${ev.puntajeFase1} / 75</th></tr>
+          <tr><td>Fase 2 - Biométrico RR. HH. (P12)</td><td>Verificado por RR. HH.</td><td>${bio} / 10</td></tr>
+          <tr><td>Fase 2 - Memorándums / Disciplina (P13)</td><td>Verificado en legajo</td><td>${mem} / 10</td></tr>
+          <tr><td>Fase 2 - Verificación de Respaldos Superior</td><td>Validación de informes y entregables</td><td>${sup} / 5</td></tr>
+          <tr><td>Ajuste / Corrección documentada</td><td>${esc(obs || "Sin observaciones")}</td><td>${aj}</td></tr>
+          <tr><th colspan="2">CALIFICACIÓN FINAL OFICIAL (SOBRE 100 PUNTOS)</th><th>${fin} / 100 - ${esc(cat.toUpperCase())}</th></tr>
+        </table>
+        <div class="sig-row">
+          <div><div class="sig-line">Servidor Público Evaluado<br/>${esc(t.nombre)}</div></div>
+          <div><div class="sig-line">Inmediato Superior<br/>${esc(ev.jefe)}</div></div>
+          <div><div class="sig-line">Recursos Humanos / Verificador<br/>${esc(adminAuth ? adminAuth.nombre : "")}</div></div>
+        </div>
+      `;
+      window.print();
+    }
+
+    function exportarCsvAdmin() {
+      if (!adminList.length) return;
+      const headers = [
+        "Nro","Nombre","CI","Unidad","Cargo","Contrato","Estado_Padron","Codigo","Fecha_Envio",
+        "Modalidad_Presupuesto","Inmediato_Superior","Pts_P3_POA","Pts_P6_Presup","Pts_P8_POAI",
+        "Pts_P10_Mejora","Pts_P14_Capacitacion","Fase1_75","Pts_Biometrico_10","Pts_Memorandums_10",
+        "Pts_Superior_5","Ajuste","Nota_Final_100","Categoria","Estado_Verificacion","Verificado_Por","Observacion"
+      ];
+      const rows = adminList.map(it => {
+        const ev = it.evaluacion || {};
+        return [
+          it.nro, it.nombre, it.ci, it.unidad, it.cargo, it.contrato, it.estadoPadron,
+          ev.codigo || "", ev.fechaEnvio || "", ev.modalidad || "", ev.jefe || "",
+          ev.ptsP3 ?? "", ev.ptsP6 ?? "", ev.ptsP8 ?? "", ev.ptsP10 ?? "", ev.ptsP14 ?? "",
+          ev.puntajeFase1 ?? "", ev.ptsBiometrico ?? "", ev.ptsMemorandums ?? "",
+          ev.ptsSuperior ?? "", ev.ajuste ?? "", ev.notaFinal ?? "", ev.categoriaFinal || "",
+          ev.estadoVerificacion || "SIN ENVIO", ev.verificadoPor || "", ev.observacion || ""
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(",");
+      });
+
+      const csv = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Centralizador_Verificado_GAM_Huanuni_2026.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") cerrarModalVerificacion();
+    });
+  </script>
+</body>
+</html>
