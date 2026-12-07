@@ -1985,7 +1985,7 @@
           fb.innerHTML = `
             <div class="msg msg-warn">
               <strong>Formulario ya registrado:</strong> ${esc(t.nombre)} (CI ${esc(t.ci)}) ya envió su evaluación.<br/>
-              Código de registro: <strong>${esc(t.codigoEvaluacion || "Registrado")}</strong> | Fecha: ${esc(t.fechaEnvio || "—")}
+              Código de registro: <strong>${esc(t.codigoEvaluacion || "Registrado")}</strong> | Fecha: ${esc(fmtFechaBO(t.fechaEnvio) || "—")}
               ${btnReprint}
             </div>
           `;
@@ -2177,7 +2177,7 @@
 
         lastWorkerRecord = {
           codigo: res.codigo,
-          fechaEnvio: res.fechaEnvio,
+          fechaEnvio: fmtFechaBO(res.fechaEnvio),
           nombre: activeWorker.nombre,
           ci: activeWorker.ci,
           unidad: activeWorker.unidad,
@@ -2189,7 +2189,7 @@
         fb.innerHTML = `
           <div class="msg msg-ok">
             <strong>Evaluación registrada correctamente.</strong><br/>
-            Código de constancia: <strong>${esc(res.codigo)}</strong> | Fecha y hora: ${esc(res.fechaEnvio)}<br/>
+            Código de constancia: <strong>${esc(res.codigo)}</strong> | Fecha y hora: ${esc(fmtFechaBO(res.fechaEnvio))}<br/>
             La información registrada y verificada en esta evaluación será considerada como una <strong>Declaración Jurada</strong>.<br/>
             Presione <strong>"Descargar / Imprimir Hoja Completa PDF"</strong> para imprimir su documento con todas sus respuestas y los recuadros de firmas y sellos.
           </div>
@@ -2597,6 +2597,7 @@
     }
 
     function renderPdfHtml(rec, conPuntaje) {
+      rec = normalizarRegistroPdf(rec);
       const p8Max = (rec.modalidad === "CON") ? 5 : 10;
       const causaP4 = rec.p4_causa === "Otro" && rec.p4_otro ? `${rec.p4_causa} (${rec.p4_otro})` : (rec.p4_causa || "No aplica");
       const motivoP13 = rec.p13_motivo === "Otro" && rec.p13_otro ? `${rec.p13_motivo} (${rec.p13_otro})` : (rec.p13_motivo || "Ninguno");
@@ -2825,7 +2826,7 @@
         const ev = it.evaluacion || {};
         return [
           it.nro, it.nombre, it.ci, it.unidad, it.cargo, it.contrato, it.estadoPadron,
-          ev.codigo || "", ev.fechaEnvio || "", ev.modalidad || "",
+          ev.codigo || "", fmtFechaBO(ev.fechaEnvio) || "", ev.modalidad || "",
           ev.ptsP3 ?? "", ev.ptsP6 ?? "", ev.ptsP8 ?? "", ev.ptsP12 ?? "", ev.ptsP13 ?? "", ev.ptsP14 ?? "", ev.subCuant ?? "",
           ev.calP1 ?? "", ev.calP2 ?? "", ev.calP5 ?? "", ev.calP7 ?? "", ev.calP9 ?? "", ev.calP10 ?? "",
           ev.calLid ?? "", ev.calResp ?? "", ev.calInic ?? "", ev.calRel ?? "", ev.subCualidades ?? "", ev.subCualit ?? "",
@@ -2943,9 +2944,7 @@
       });
       const unidadesResumen = Object.values(mapaUnidades).sort((a, b) => a.unidad.localeCompare(b.unidad));
 
-      const ahora = new Date();
-      const fechaEmision = ahora.toLocaleDateString("es-BO", { day: "2-digit", month: "2-digit", year: "numeric" }) +
-        " " + ahora.toLocaleTimeString("es-BO", { hour: "2-digit", minute: "2-digit" });
+      const fechaEmision = fmtFechaBO(new Date());
 
       return {
         dest, alcanceLabel, base, total, sinEnvio, porCalif,
@@ -3047,7 +3046,7 @@
         const cualit = verif ? `${ev.subCualit}` : "—";
         const nf = verif ? `<strong>${ev.notaFinal}</strong>` : "—";
         const sig = verif ? esc(ev.significado) : "Pendiente";
-        const fecha = ev ? esc(ev.fechaEnvio || "") : "—";
+        const fecha = ev ? esc(fmtFechaBO(ev.fechaEnvio) || "") : "—";
         return `
           <tr>
             <td class="p-num">${esc(it.nro)}</td>
@@ -3191,6 +3190,46 @@
         </div>
       `;
       window.print();
+    }
+
+    /* ---- Fecha y hora en formato único (hora de Bolivia) ---- */
+    function fmtFechaBO(v) {
+      if (v === null || v === undefined || v === "") return "";
+      var d = null;
+      if (v instanceof Date) d = v;
+      else {
+        var s = String(v).trim();
+        var m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[ ,T]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+        if (m) {
+          var z = function (n) { return String(n).padStart(2, "0"); };
+          return z(m[1]) + "/" + z(m[2]) + "/" + m[3] + " " + z(m[4] || 0) + ":" + z(m[5] || 0) + ":" + z(m[6] || 0);
+        }
+        var t = Date.parse(s);
+        if (!isNaN(t)) d = new Date(t);
+      }
+      if (!d || isNaN(d.getTime())) return String(v);
+      try {
+        var parts = new Intl.DateTimeFormat("es-BO", { timeZone: "America/La_Paz", day: "2-digit", month: "2-digit", year: "numeric",
+          hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).formatToParts(d);
+        var g = function (k) { var x = parts.find(function (q) { return q.type === k; }); return x ? x.value : ""; };
+        var hh = g("hour"); if (hh === "24") hh = "00";
+        return g("day") + "/" + g("month") + "/" + g("year") + " " + hh + ":" + g("minute") + ":" + g("second");
+      } catch (e) { return String(v); }
+    }
+
+    /* ---- Mismo tratamiento de datos para el PDF del evaluado y el del Comité ---- */
+    function normalizarRegistroPdf(r) {
+      var o = Object.assign({}, r);
+      o.fechaEnvio = fmtFechaBO(o.fechaEnvio);
+      var textos = ["p1","p2","p3","p4_obj","p4_causa","p4_otro","p5_real","p5_proy","p5_unidad","p5_ref","p6","p7","p8","p9",
+        "p10","p10_doc","p10_estado","p12","p13","p13_cant","p13_motivo","p13_otro","p14","p14_cant","p14_nombres","p15","p16"];
+      var porDefecto = { p4_obj: "Ninguno", p4_causa: "No aplica", p10_doc: "No aplica", p10_estado: "No aplica",
+        p13_cant: "0", p13_motivo: "Ninguno", p14_cant: "0", p14_nombres: "Ninguno" };
+      textos.forEach(function (k) {
+        var val = (o[k] === null || o[k] === undefined) ? "" : String(o[k]).trim();
+        o[k] = (val === "" && porDefecto[k] !== undefined) ? porDefecto[k] : val;
+      });
+      return o;
     }
 
     function esc(str) {
