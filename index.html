@@ -1099,6 +1099,33 @@
       #printArea .sig-role { font-weight: normal; font-size: 7.1pt; }
     }
 
+    /* ===================================================================== */
+    /* INFORME PDF: blanco y negro, letras legibles. Solo el logo con color. */
+    /* ===================================================================== */
+    @media print {
+      #printArea *, #printArea table tr, #printArea table tbody tr:nth-child(even), #printArea table tbody tr:hover,
+      #printArea table th, #printArea table td, #printArea .p-dj-box, #printArea .p-sec-bar,
+      #printArea .p-qual-row td, #printArea .p-total-row th, #printArea .p-total-row td {
+        background: #fff !important;
+        background-image: none !important;
+        color: #000 !important;
+        text-shadow: none !important;
+        box-shadow: none !important;
+        filter: none !important;
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+      }
+      #printArea table th, #printArea table td { border: 1px solid #000 !important; position: static !important; }
+      #printArea .p-sec-bar, #printArea .p-dj-box, #printArea .p-dj-banner, #printArea .sig-box { border-color: #000 !important; }
+      #printArea .p-qual-row td { font-weight: normal; }
+      #printArea img {
+        mix-blend-mode: normal !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
     @media (max-width: 860px) {
       body {
         border-left-width: 4px;
@@ -1252,7 +1279,7 @@
 
           <div class="field field-qual">
             <div class="q-row">
-              <label class="lbl" for="p1">1. Mencione los principales objetivos o operaciones asignadas a su unidad o puesto en el POA Gestión 2026. *</label>
+              <label class="lbl" for="p1">1. Mencione los principales objetivos u operaciones asignadas a su unidad o puesto en el POA Gestión 2026. *</label>
               <span class="q-tag q-tag-qual">Revisión Comité</span>
             </div>
             <textarea id="p1" required placeholder="Describa los principales objetivos u operaciones asignadas a su puesto en el POA 2026..."></textarea>
@@ -2398,7 +2425,7 @@
       document.getElementById("vP14").value = String(ev.ptsP14 ?? 5);
 
       document.getElementById("mQualItemsArea").innerHTML =
-        buildQualBlock("calP1", "1. Principales objetivos o operaciones en el POA 2026 (10 pts)", esc(ev.p1), ev.calP1) +
+        buildQualBlock("calP1", "1. Principales objetivos u operaciones en el POA 2026 (10 pts)", esc(ev.p1), ev.calP1) +
         buildQualBlock("calP2", "2. Tres funciones principales de impacto directo en el POA 2026 (10 pts)", esc(ev.p2), ev.calP2) +
         buildQualBlock("calP5", "5. Productos, informes y trámites concluidos vs. proyectados (10 pts)",
           `<strong>Cantidad Realizada:</strong> ${esc(ev.p5_real)} &nbsp;|&nbsp; <strong>Cantidad Proyectada:</strong> ${esc(ev.p5_proy)} &nbsp;|&nbsp; <strong>Unidad:</strong> ${esc(ev.p5_unidad)}<br/><strong>Respaldo / CITEs:</strong> ${esc(ev.p5_ref)}`,
@@ -2656,7 +2683,7 @@
           </thead>
           <tbody>
             <tr class="p-qual-row">
-              <td><strong>1.</strong> Principales objetivos o operaciones asignadas a su unidad o puesto en el POA Gestión 2026.</td>
+              <td><strong>1.</strong> Principales objetivos u operaciones asignadas a su unidad o puesto en el POA Gestión 2026.</td>
               <td>${esc(rec.p1)}</td>
               ${tdScore(`${rec.calP1} / 10`)}
             </tr>
